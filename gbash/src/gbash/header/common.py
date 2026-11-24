@@ -41,3 +41,53 @@ COMPLEMENT_CHECK_END_ADDRESS = SOFTWARE_VERSION_END_ADDRESS + COMPLEMENT_CHECK_S
 
 RESERVED_AREA_2_SIZE = 2
 RESERVED_AREA_2_END_ADDRESS = COMPLEMENT_CHECK_END_ADDRESS + RESERVED_AREA_2_SIZE
+
+
+VALID_GAME_CODE_U = ["A", "B", "C", "F", "K", "P", "R", "U", "V"]
+def resolve_game_code_U(code: str):
+    match code:
+        case "A":
+            return "Normal game; Older titles (mainly 2001..2003)"
+        case "B":
+            return "Normal game; Newer titles (2003..)"
+        case "C":
+            return "Normal game; Not used yet, but might be used for even newer titles"
+        case "F":
+            return "Famicom/Classic NES Series (software emulated NES games)"
+        case "K":
+            return "Yoshi and Koro Koro Puzzle (acceleration sensor)"
+        case "P":
+            return "e-Reader (dot-code scanner) (or NDS PassMe image when gamecode='PASS')"
+        case "R":
+            return "Warioware Twisted (cartridge with rumble and z-axis gyro sensor)"
+        case "U":
+            return "Boktai 1 and 2 (cartridge with RTC and solar sensor)"
+        case "V":
+            return "Drill Dozer (cartridge with rumble)"
+    return None
+
+VALID_GAME_CODE_D = ["J", "P", "F", "S", "E", "D", "I"]
+def resolve_game_code_D(code: str):
+    match code:
+        case "J":
+            return "Japan"
+        case "P":
+            return "Europe/Elsewhere"
+        case "F":
+            return "French"
+        case "S":
+            return "Spain"
+        case "E":
+            return "USA/English"
+        case "D":
+            return "German"
+        case "I":
+            return "Italian"
+    return None
+
+def header_calculate_checksum(content):
+    chk = 0
+    for i in range(0xA0, 0xBC + 0x01):
+        chk = chk - content[i]
+
+    return (chk-0x19) & 0xFF

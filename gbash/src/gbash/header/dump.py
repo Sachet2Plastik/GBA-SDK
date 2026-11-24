@@ -20,7 +20,7 @@ def header_dump(rom):
         header_extract_logo(header_content)
         header_extract_title(header_content)
         header_extract_game_code(header_content)
-        header_extract_marker_code(header_content)
+        header_extract_maker_code(header_content)
         header_extract_fixed_value(header_content)
         header_extract_main_unit_code(header_content)
         header_extract_device_type(header_content)
@@ -99,50 +99,10 @@ def header_extract_game_code(content):
         return
     click.secho(f"{result}")
 
-def resolve_game_code_U(code):
-    match code:
-        case "A":
-            return "Normal game; Older titles (mainly 2001..2003)"
-        case "B":
-            return "Normal game; Newer titles (2003..)"
-        case "C":
-            return "Normal game; Not used yet, but might be used for even newer titles"
-        case "F":
-            return "Famicom/Classic NES Series (software emulated NES games)"
-        case "K":
-            return "Yoshi and Koro Koro Puzzle (acceleration sensor)"
-        case "P":
-            return "e-Reader (dot-code scanner) (or NDS PassMe image when gamecode='PASS')"
-        case "R":
-            return "Warioware Twisted (cartridge with rumble and z-axis gyro sensor)"
-        case "U":
-            return "Boktai 1 and 2 (cartridge with RTC and solar sensor)"
-        case "V":
-            return "Drill Dozer (cartridge with rumble)"
-    return None
-
-def resolve_game_code_D(code):
-    match code:
-        case "J":
-            return "Japan"
-        case "P":
-            return "Europe/Elsewhere"
-        case "F":
-            return "French"
-        case "S":
-            return "Spain"
-        case "E":
-            return "USA/English"
-        case "D":
-            return "German"
-        case "I":
-            return "Italian"
-    return None
-
-def header_extract_marker_code(content):
-    raw_marker_code = content[GAME_CODE_END_ADDRESS:MARKER_CODE_END_ADDRESS]
-    click.secho(f"marker code : ", fg='blue', nl=False)
-    click.echo(f"{raw_marker_code.decode('ascii', errors='replace').rstrip('\x00')}\n")
+def header_extract_maker_code(content):
+    raw_maker_code = content[GAME_CODE_END_ADDRESS:MARKER_CODE_END_ADDRESS]
+    click.secho(f"maker code : ", fg='blue', nl=False)
+    click.echo(f"{raw_maker_code.decode('ascii', errors='replace').rstrip('\x00')}\n")
 
 def header_extract_fixed_value(content):
     raw_value = content[MARKER_CODE_END_ADDRESS:FIXED_VALUE_END_ADDRESS]
@@ -182,12 +142,7 @@ def header_extract_software_version(content):
     click.secho("raw software version : ", fg='blue', nl=False)
     click.secho(f"{raw_version.hex()}")
 
-def header_calculate_checksum(content):
-    chk = 0
-    for i in range(0xA0, 0xBC + 0x01):
-        chk = chk - content[i]
 
-    return (chk-0x19) & 0xFF
 def header_complement_check(content):
     raw_complement = content[SOFTWARE_VERSION_END_ADDRESS:COMPLEMENT_CHECK_END_ADDRESS]
 
