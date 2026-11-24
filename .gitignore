@@ -1,0 +1,6 @@
+.venv/
+PDFs/
+ROMs/
+*.egg-info/
+__pycache__/
+.idea/
