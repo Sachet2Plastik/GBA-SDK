@@ -4,3 +4,7 @@ ROMs/
 *.egg-info/
 __pycache__/
 .idea/
+saves/
+
+*.o
+*.gba

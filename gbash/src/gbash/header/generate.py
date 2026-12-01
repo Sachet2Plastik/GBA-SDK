@@ -19,8 +19,6 @@ def header_generate(binary, output):
     click.echo(f"{binary}")
     click.secho("received output : ", fg='blue', nl=False)
     click.echo(f"{output}")
-    click.secho("received name : ", fg='blue', nl=False)
-    click.echo(f"{name}")
 
     header : bytearray = bytearray([0x00] * 192)
 
