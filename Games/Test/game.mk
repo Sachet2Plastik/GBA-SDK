@@ -1,0 +1,4 @@
+ROM_NAME = test
+
+GAME_SOURCES = $(GAME_DIR)/tmp.c
+GAME_INCLUDES =

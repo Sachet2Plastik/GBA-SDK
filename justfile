@@ -8,20 +8,8 @@ emu := "Emulator/target/release/ayydbg.exe"
 gbash *args:
     {{app}} "$@"
 
-header-dump *args:
+dump *args:
     {{app}} header dump "$@"
-
-header-gen *args:
-    {{app}} header gen -b "$1" -o "$2"
-
-build-rom:
-    "C:\Program Files\Arm\GNU Toolchain mingw-w64-x86_64-arm-none-eabi\bin\arm-none-eabi-gcc.exe" -mcpu=arm7tdmi -mlittle-endian -nostdlib -T Build/gba.ld -o test.elf Build/bootstrap.S
-    "C:\Program Files\Arm\GNU Toolchain mingw-w64-x86_64-arm-none-eabi\bin\arm-none-eabi-objcopy.exe" -O binary test.elf test.bin
-    just header-gen test.bin test.gba
-
-comp-tmp:
-    "C:\Program Files\Arm\GNU Toolchain mingw-w64-x86_64-arm-none-eabi\bin\arm-none-eabi-gcc.exe" -mcpu=arm7tdmi -c "Games/Test/tmp.c"
-    "C:\Program Files\Arm\GNU Toolchain mingw-w64-x86_64-arm-none-eabi\bin\arm-none-eabi-objcopy.exe" -j .text -D tmp.o
 
 build-emu:
     cd Emulator && cargo build --release

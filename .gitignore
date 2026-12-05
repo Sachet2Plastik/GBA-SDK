@@ -6,5 +6,10 @@ __pycache__/
 .idea/
 saves/
 
+build/
+
 *.o
 *.gba
+*.elf
+*.bin
+*.d
