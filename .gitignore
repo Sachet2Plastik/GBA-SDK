@@ -5,7 +5,7 @@ ROMs/
 __pycache__/
 .idea/
 saves/
-
+bios/
 build/
 
 *.o
