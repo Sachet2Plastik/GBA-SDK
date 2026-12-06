@@ -1,6 +1,10 @@
 BUILD_DIR ?= build
 GBASH ?= gbash
 
+ifeq ($(shell "$(GBASH)" --help),)
+$(error cannot run '$(GBASH)'. source ./denv.sh)
+endif
+
 ROM := $(BUILD_DIR)/$(ROM_NAME).gba
 
 SOURCES += $(GAME_SOURCES) $(SDK_SOURCES)

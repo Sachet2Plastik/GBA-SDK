@@ -1,25 +1,17 @@
-ifeq ($(GAME_DIR),)
-$(error provided game directory empty '$(GAME_DIR)'. Set GAME_DIR=/path/to/game ...)
-endif
-
 ifeq ($(GAME_DIR), Games/Test)
 $(warning GAME_DIR var set to 'Games/Test'. You may have forgot to set it Set GAME_DIR=/path/to/game ...)
 endif
 
-ifeq ($(LINKER_SCRIPT),)
-$(error no linkerscript file '$(LINKER_SCRIPT)'. Set LINKER_SCRIPT=/path/to/linkerscript.ld ...)
+ifeq ($(ROM_NAME),)
+$(error provided rom game empty '$(ROM_NAME)'. Check for 'ROM_NAME' in your 'game.mk' file)
 endif
 
-ifeq ($(BOOTSTRAP_S),)
-$(error no bootstrap file '$(BOOTSTRAP_S)'. Set BOOTSTRAP_S=/path/to/bootstrap.S ...)
+ifeq ($(GAME_SOURCES),)
+$(error provided game sources empty '$(GAME_SOURCES)'. Check for 'GAME_SOURCES' in your 'game.mk' file)
 endif
 
-ifeq ($(BUILD_DIR),)
-$(error build dir unset '$(BUILD_DIR)'. Set BUILD_DIR=build/ ...)
-endif
-
-ifeq ($(GBASH),)
-$(error CLI tool unset '$(GBASH)'.)
+ifeq ("$(wildcard $(LINKER_SCRIPT))", "")
+$(error provided LINKER_SCRIPT file '$(LINKER_SCRIPT)' do not exist.)
 endif
 
 $(BUILD_DIR)/%.o: %.c
