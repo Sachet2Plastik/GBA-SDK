@@ -72,3 +72,4 @@ when a header changes.
 ## Status
 
 i'm cooked
+![samourai_doge.png](assets/samourai_doge.png)

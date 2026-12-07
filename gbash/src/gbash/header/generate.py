@@ -46,7 +46,7 @@ def header_generate(binary, output):
 def generate_entry(header):
     offset = (RESERVED_AREA_2_END_ADDRESS - 8) // 4
     instruction = 0xEA000000 | (offset & 0x00FFFFFF)
-    header[:RESERVED_AREA_2_END_ADDRESS] = instruction.to_bytes(4, byteorder="little")
+    header[:ENTRY_END_ADDRESS] = instruction.to_bytes(4, byteorder="little")
     
 def generate_logo(header):
     header[ENTRY_END_ADDRESS:LOGO_END_ADDRESS] = NINTENDO_LOGO
