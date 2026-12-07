@@ -15,7 +15,6 @@ def find_project_root():
     for parent in [cwd, *cwd.parents]:
         candidate = parent / target_name
         if candidate.is_dir():
-            print(f"Found: {parent}")
             return parent
     else:
         return None

@@ -2,7 +2,7 @@ import click
 import subprocess
 from pathlib import Path
 
-from gbash.config.public import find_project_root, find_gbash
+from gbash.utils.utils import find_project_root, find_gbash
 
 @click.command(name="build", help="build a game and give a rom in a .gba file")
 @click.option('-T', '--toolchain', envvar='TOOLCHAIN_BIN', type=str)
