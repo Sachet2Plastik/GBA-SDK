@@ -2,7 +2,6 @@ set positional-arguments
 
 # Define the path to the CLI inside the subfolder's venv
 app := "gbash/.venv/Scripts/gbash.exe"
-emu := "Emulator/target/release/ayydbg.exe"
 
 # Usage: just gbash command blablabla
 gbash *args:
@@ -11,11 +10,8 @@ gbash *args:
 dump *args:
     {{app}} header dump "$@"
 
-build-emu:
-    cd Emulator && cargo build --release
-
-run-emu *args:
-    {{emu}} --rom "$1" --start
+gen *args:
+    {{app}} header gen -b "$1" -o "$2"
 
 # Set up or update the isolated venv from the root
 setup-cli:

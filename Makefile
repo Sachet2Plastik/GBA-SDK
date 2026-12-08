@@ -1,4 +1,4 @@
-.PHONY: all clean emu
+.PHONY: all clean
 .DEFAULT_GOAL := all
 
 GAME ?= Test
@@ -15,7 +15,7 @@ endif
 
 
 ifneq ($(MAKECMDGOALS),clean)
-include $(GAME_DIR)/game.mk
+include $(GAME_MK)
 include sdk/sdk.mk
 include mk/config.mk
 include mk/toolchain.mk
@@ -25,12 +25,15 @@ include mk/config.mk
 endif
 
 ifeq ($(BUILD_DIR),)
-$(error provided '$(BUILD_DIR)' empty. Trying to delete your root are you ?)
+$(error provided 'BUILD_DIR' empty. Trying to delete your root are you ?)
+endif
+
+ifeq ($(ROMs_DIR),)
+$(error provided 'ROMs_DIR' empty. Trying to delete your root are you ?)
 endif
 
 all: $(ROM)
 
 clean:
 	rm -rf $(BUILD_DIR)/
-
-emu: ;
+	rm -rf $(ROMs_DIR)/
