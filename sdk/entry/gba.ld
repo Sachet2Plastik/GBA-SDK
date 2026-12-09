@@ -14,6 +14,10 @@ MEMORY {
 
 /* aggressively keep code binary and force it to be located at the start of the ROM */
 SECTIONS {
+    .bootstrap : {
+        KEEP(*(.bootstrap));
+    } > rom
+
     .text : {
         KEEP(*(.text));
     } > rom

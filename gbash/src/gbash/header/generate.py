@@ -6,7 +6,8 @@ from gbash.header.common import *
 @click.command(name="gen", help="generate the header of a .gba file")
 @click.option('-b', '--binary', type=click.Path(exists=True, readable=True, dir_okay=False), help='input binary file [required]')
 @click.option('-o', '--output', type=click.Path(exists=False, writable=True, dir_okay=False), help='output filename [required]')
-def header_generate(binary, output):
+@click.option('-A', '--auto-gen', is_flag=True, help="Used to prefill metadata with default value", default=False)
+def header_generate(binary, output, auto_gen):
     if binary is None:
         click.secho("[output] option required", fg='red')
         return
@@ -27,9 +28,9 @@ def header_generate(binary, output):
         
         generate_entry(header)
         generate_logo(header)
-        generate_game_title(header)
-        generate_game_code(header)
-        generate_maker_code(header)
+        generate_game_title(header, auto_gen)
+        generate_game_code(header, auto_gen)
+        generate_maker_code(header, auto_gen)
         generate_fixed_value(header)
         generate_main_unit_code(header)
         generate_device_type(header)
@@ -51,25 +52,37 @@ def generate_entry(header):
 def generate_logo(header):
     header[ENTRY_END_ADDRESS:LOGO_END_ADDRESS] = NINTENDO_LOGO
 
-def generate_game_title(header):
-    input_title = click.prompt('Please enter game title (Max 12 chars)', type=str)
+def generate_game_title(header, auto_gen):
+    if not auto_gen:
+        input_title = click.prompt('Please enter game title (Max 12 chars)', type=str)
+    else:
+        input_title = "AUTOGEN"
     padded_title = input_title.upper().encode()[:12].ljust(12, b'\x00')
     
     header[LOGO_END_ADDRESS:GAME_TITLE_END_ADDRESS] = padded_title
 
-def generate_game_code(header):
-    input_game_code_U = click.prompt('Please enter game code U (1 char)', default="C", type=str).upper()[:1]
-    click.echo(f"\tread as: '{input_game_code_U}'")
+def generate_game_code(header, auto_gen):
+    if not auto_gen:
+        input_game_code_U = click.prompt('Please enter game code U (1 char)', default="C", type=str).upper()[:1]
+        click.echo(f"\tread as: '{input_game_code_U}'")
+    else:
+        input_game_code_U = "C"
     result = resolve_game_code_U(input_game_code_U)
     if result is None:
         click.secho("Unknown game code U; ", fg='red', nl=False)
         click.secho(f"Valid U codes : {VALID_GAME_CODE_U}", fg='yellow')
-    
-    input_game_code_TT = click.prompt('Please enter game code TT (2 chars): ', type=str).upper()[:2]
-    click.echo(f"\tread as: '{input_game_code_TT}'")
-    
-    input_game_code_D = click.prompt('Please enter game code D (1 char)', default="E", type=str).upper()[:1]
-    click.echo(f"\tread as: '{input_game_code_D}'")
+
+    if not auto_gen:
+        input_game_code_TT = click.prompt('Please enter game code TT (2 chars): ', type=str).upper()[:2]
+        click.echo(f"\tread as: '{input_game_code_TT}'")
+    else:
+        input_game_code_TT = "AG"
+
+    if not auto_gen:
+        input_game_code_D = click.prompt('Please enter game code D (1 char)', default="E", type=str).upper()[:1]
+        click.echo(f"\tread as: '{input_game_code_D}'")
+    else:
+        input_game_code_D = "E"
     result = resolve_game_code_D(input_game_code_D)
     if result is None:
         click.secho("Unknown game code D; ", fg='red', nl=False)
@@ -78,9 +91,11 @@ def generate_game_code(header):
     result = (input_game_code_U + input_game_code_TT + input_game_code_D).encode()
     header[GAME_TITLE_END_ADDRESS:GAME_CODE_END_ADDRESS] = result
 
-def generate_maker_code(header):
-    input_maker_code = click.prompt('Please enter maker code (2 chars)', type=str).upper()[:2].encode()
-    
+def generate_maker_code(header, auto_gen):
+    if not auto_gen:
+        input_maker_code = click.prompt('Please enter maker code (2 chars)', type=str).upper()[:2].encode()
+    else:
+        input_maker_code = "00".encode()
     header[GAME_CODE_END_ADDRESS:MARKER_CODE_END_ADDRESS] = input_maker_code
 
 def generate_fixed_value(header):

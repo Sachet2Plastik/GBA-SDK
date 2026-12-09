@@ -2,8 +2,10 @@ BUILD_DIR ?= build
 ROMs_DIR ?= ROMs/built
 GBASH ?= gbash
 
+ifneq ($(MAKECMDGOALS),clean)
 ifeq ($(shell "$(GBASH)" --help),)
 $(error cannot run '$(GBASH)'. source ./denv.sh)
+endif
 endif
 
 ROM := $(ROMs_DIR)/$(ROM_NAME).gba
@@ -14,7 +16,7 @@ INCLUDES += $(GAME_INCLUDES) $(SDK_INCLUDES)
 LINKER_SCRIPT ?= sdk/entry/gba.ld
 BOOTSTRAP_S ?= sdk/entry/bootstrap.S
 
-CFLAGS = -MMD -MP -mcpu=arm7tdmi -mlittle-endian $(addprefix -I, $(INCLUDES))
+CFLAGS = -Wall -Wextra -MMD -MP -mcpu=arm7tdmi -mlittle-endian $(addprefix -I, $(INCLUDES))
 LDFLAGS = -nostdlib -T $(LINKER_SCRIPT)
 
 

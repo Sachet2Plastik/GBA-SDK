@@ -1,15 +1,26 @@
-int _other_function(int *count) {
-    __asm__ volatile ("nop"); // force the `nop` instruction
+#include "common.h"
+#include "dclear.h"
 
-    return *count - 1;
+void _bait_func()
+{
+    while (true) {
+        ;
+    }
 }
 
-void main(void)
+void _more_bait_func()
 {
-    int count = 667;
-    while(true) {
-        count = _other_function(&count);
-        if (count <= 0)
-            break;
+    while (true) {
+        ;
+    }
+}
+
+void main(u32 r15, u32 r14, u32 r13)
+{
+    (void)r15;
+    (void)r14;
+    (void)r13;
+    while (true) {
+        dclear();
     }
 }

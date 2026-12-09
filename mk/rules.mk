@@ -32,6 +32,6 @@ $(BIN_OBJ): $(ELF_OBJ)
 
 $(ROM): $(BIN_OBJ)
 	mkdir -p $(@D)
-	"$(GBASH)" header gen -b $< -o $@
+	"$(GBASH)" header gen -b $< -o $@ --auto-gen
 
 -include $(OBJS:.o=.d)

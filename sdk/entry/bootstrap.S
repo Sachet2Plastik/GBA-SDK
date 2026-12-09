@@ -1,4 +1,4 @@
-.text
+.section .bootstrap, "ax" @ a = allocate, x = executable
 .global _bootstrap
 
 //---
@@ -21,6 +21,8 @@ _bootstrap:
     // @out
     // - r3 -> new display register configuration
     // - r4 -> old display register configuration
+    ldr r13, =hw_wram_stack_addr
+    ldr r13, [r13]
     ldr r0, =reg_dispcnt_addr
     ldr r0, [r0]
     ldr r4, [r0]
@@ -46,6 +48,12 @@ color_loop:
     bne color_loop
     // Waiting loop of death
 
+to_gamepak:
+    mov r0, r15
+    mov r1, r14
+    mov r2, r13
+    bl main
+
 death_loop:
     b death_loop
     nop
@@ -61,3 +69,5 @@ reg_dispcnt_addr:
     .long 0x04000000
 reg_dispcnt_config:
     .word 0x0403
+hw_wram_stack_addr:
+    .long 0x03007F00
